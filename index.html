@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Người Phụ Nữ Tuyệt Vời Nhất</title>
+    <style>
+        /* 1. Nền Gradient chuyển động mượt mà */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 2. Hiệu ứng cánh hoa mềm mại */
+        .petal {
+            position: absolute;
+            background: rgba(255, 183, 197, 0.7);
+            border-radius: 150% 0 150% 0;
+            pointer-events: none;
+            box-shadow: 0 0 10px rgba(255,255,255,0.3);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* 3. Thẻ kính mờ (Glassmorphism) */
+        .card {
+            z-index: 10;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            width: 85%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            animation: fadeInUp 1.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #fff;
+            margin-bottom: 30px;
+            min-height: 100px;
+        }
+
+        /* 4. Nút bấm phát sáng nhẹ */
+        .btn {
+            padding: 15px 35px;
+            background: #fff;
+            color: #e73c7e;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 15px 25px rgba(231, 60, 126, 0.3);
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="petals-container"></div>
+
+    <div class="card">
+        <h1>Mẹ Yêu ❤️</h1>
+        <div class="message" id="msg">Nhấn vào nút bên dưới để nhận món quà tinh thần nhỏ từ con nhé...</div>
+        <button class="btn" id="mainBtn" onclick="nextWish()">Mở Quà Ngay</button>
+    </div>
+
+    <script>
+        const wishes = [
+            "Chúc Mẹ một ngày 8/3 thật hạnh phúc, luôn rạng rỡ và xinh đẹp như những đóa hoa này! ✨",
+            "Cảm ơn Mẹ vì đã luôn là bến đỗ bình yên nhất, yêu thương con vô điều kiện. Con yêu Mẹ rất nhiều! ❤️",
+            "Mong Mẹ luôn mạnh khỏe, cười thật nhiều mỗi ngày Mẹ nhé. Mẹ là điều tuyệt vời nhất của con! 🌹"
+        ];
+        let currentStep = 0;
+
+        function nextWish() {
+            const msgEl = document.getElementById('msg');
+            const btnEl = document.getElementById('mainBtn');
+            
+            // Hiệu ứng đổi chữ mượt mà
+            msgEl.style.opacity = 0;
+            setTimeout(() => {
+                msgEl.innerText = wishes[currentStep];
+                msgEl.style.opacity = 1;
+                currentStep++;
+                
+                if (currentStep >= wishes.length) {
+                    btnEl.innerText = "Yêu Mẹ Mãi Mãi";
+                    btnEl.onclick = null; // Dừng lại ở câu cuối
+                } else {
+                    btnEl.innerText = "Tiếp tục...";
+                }
+            }, 500);
+        }
+
+        // Tạo cánh hoa rơi
+        const container = document.getElementById('petals-container');
+        for (let i = 0; i < 40; i++) {
+            let petal = document.createElement('div');
+            petal.className = 'petal';
+            let size = Math.random() * 15 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 5 + 5 + 's';
+            petal.style.animationDelay = Math.random() * 10 + 's';
+            container.appendChild(petal);
+        }
+    </script>
+</body>
+</html>
